@@ -107,17 +107,21 @@ file a state manages, at the root it recorded, and then the state itself.
 ```sh
 nix develop
 zig build test
-zig fmt --check build.zig src
+treefmt --fail-on-change
 ```
 
-The lock file pins `silversquirl/zig-flake`; the shell provides Zig 0.17.1 and
-ZLS 0.17.0. Zig is a build dependency, not a runtime dependency.
+The lock file pins `silversquirl/zig-flake`; the shell provides Zig 0.17.1,
+ZLS 0.17.0, `lldb`, and `treefmt` (Nix + Zig). Zig is a build dependency, not a
+runtime dependency.
 
-Run the Nix formatting and native engine-test gate with:
+Run the formatting, engine, and integration checks with:
 
 ```sh
-nix fmt -- flake.nix nix/*.nix
-nix build .#checks.aarch64-darwin.engine .#checks.aarch64-darwin.integration
+nix fmt
+nix build \
+  .#checks.aarch64-darwin.formatting \
+  .#checks.aarch64-darwin.engine \
+  .#checks.aarch64-darwin.integration
 ```
 
 Use the corresponding check attribute on Linux. Tests use isolated temporary

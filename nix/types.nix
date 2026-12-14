@@ -1,27 +1,27 @@
-{ lib }:
-let
+{lib}: let
   inherit (lib) mkOption types;
-  relative =
-    value:
-    value != ""
+  relative = value:
+    value
+    != ""
     && lib.all (
       part:
-      !(lib.elem part [
-        ""
-        "."
-        ".."
-      ])
+        !(lib.elem part [
+          ""
+          "."
+          ".."
+        ])
     ) (lib.splitString "/" value);
-  pathType = types.addCheck types.str relative // {
-    description = "relative destination path without empty, dot or parent components";
-  };
+  pathType =
+    types.addCheck types.str relative
+    // {
+      description = "relative destination path without empty, dot or parent components";
+    };
   mode = mkOption {
     type = types.ints.between 0 511;
     default = 420;
     description = "POSIX permission bits, as an integer (420 is 0644).";
   };
-in
-{
+in {
   entry = types.submodule {
     options = {
       path = mkOption {

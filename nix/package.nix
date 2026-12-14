@@ -3,16 +3,16 @@
   runCommand,
   stdenv,
   zig,
-  impryntSource ? lib.fileset.toSource {
-    root = ../.;
-    fileset = lib.fileset.unions [
-      ../build.zig
-      ../src
-      ../LICENSE
-    ];
-  },
-}:
-let
+  impryntSource ?
+    lib.fileset.toSource {
+      root = ../.;
+      fileset = lib.fileset.unions [
+        ../build.zig
+        ../src
+        ../LICENSE
+      ];
+    },
+}: let
   # Nix shares these packages across CPUs of the same system.
   target =
     {
@@ -20,11 +20,13 @@ let
       aarch64-linux = "aarch64-linux";
       x86_64-linux = "x86_64-linux";
     }
-    .${stdenv.hostPlatform.system};
+    .${
+      stdenv.hostPlatform.system
+    };
 in
-runCommand "imprynt-0.1.0"
+  runCommand "imprynt-0.1.0"
   {
-    nativeBuildInputs = [ zig ];
+    nativeBuildInputs = [zig];
     meta = {
       description = "Journaled real-file deployment for Nix-built files";
       homepage = "https://github.com/glassesneo/imprynt";
